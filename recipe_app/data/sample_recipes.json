@@ -1,0 +1,22 @@
+[
+    {
+        "name": "계란 프라이",
+        "ingredients": ["egg", "oil", "salt"],
+        "instructions": "팬에 기름을 두르고 계란을 깨서 넣고 소금으로 간을 한다."
+    },
+    {
+        "name": "김치볶음밥",
+        "ingredients": ["rice", "kimchi", "onion", "egg", "oil", "soy_sauce"],
+        "instructions": "기름을 두른 팬에 재료를 볶고 밥을 넣어 섞는다."
+    },
+    {
+        "name": "치즈 오믈렛",
+        "ingredients": ["egg", "milk", "cheese", "butter"],
+        "instructions": "계란과 우유를 섞어 팬에 붓고 치즈를 넣어 굽는다."
+    },
+    {
+        "name": "토마토 파스타",
+        "ingredients": ["pasta", "tomato", "onion", "garlic", "oil", "salt"],
+        "instructions": "파스타를 삶고 소스 재료를 볶아 섞는다."
+    }
+]

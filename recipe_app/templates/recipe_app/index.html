@@ -1,0 +1,40 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>음식 추천 시스템</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>재료로 만들 수 있는 음식 추천</h1>
+        <div>
+            <label>재료 입력 (쉼표로 구분):</label>
+            <input type="text" id="ingredients" placeholder="예: egg,onion,cheese">
+            <button onclick="getRecipes()">추천받기</button>
+        </div>
+        <ul id="recipe-list"></ul>
+    </div>
+
+    <script>
+        async function getRecipes() {
+            const ingredients = document.getElementById('ingredients').value.split(',');
+            const response = await fetch('/api/recommend/', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ingredients})
+            });
+            const data = await response.json();
+            const list = document.getElementById('recipe-list');
+            list.innerHTML = '';
+            data.forEach(r => {
+                const li = document.createElement('li');
+                li.innerHTML = `<strong>${r.name}</strong>: ${r.instructions}`;
+                list.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
